@@ -1,0 +1,24 @@
+name: Build candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned upstream
+        run: |
+          git init upstream
+          git -C upstream remote add origin https://github.com/evolution-foundation/evolution-api.git
+          git -C upstream fetch --depth=1 origin "$(cat upstream.commit)"
+          git -C upstream checkout --detach FETCH_HEAD
+          python3 scripts/patch.py
+          git -C upstream diff --check
+      - name: Build candidate
+        run: docker build -t evolution-api-patched:candidate upstream
+      - name: Record image
+        run: docker image inspect evolution-api-patched:candidate --format '{{.Id}}'

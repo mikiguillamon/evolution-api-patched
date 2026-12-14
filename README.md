@@ -1,5 +1,5 @@
 # Evolution API Patched
 
-Temporary security backport for Evolution API 2.3.8. Unofficial project; Evolution API and Evolution Manager remain products of Evolution Foundation. No production credentials, customer data or deployment configuration are stored here.
+Unofficial temporary security backport for Evolution API 2.3.8, pinned to its upstream commit. See [deployment gate](docs/DEPLOY.md), [security limitations](SECURITY.md) and [upstream attribution](docs/NOTICE.md).
 
-**Status:** implementation and validation pending. Do not deploy or distribute instance credentials until the security checks pass.
+Status: candidate only. CI builds the image but does not publish or deploy it until isolation testing is implemented and passes. No production secrets are included.
